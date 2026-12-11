@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "matchPackageNames": ["@actocodes/*"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Actocodes design system",
+      "automerge": false,
+      "schedule": ["before 6am on Monday"]
+    },
+    {
+      "matchPackageNames": ["@actocodes/*"],
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["design-system-breaking"]
+    }
+  ]
+}
