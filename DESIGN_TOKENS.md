@@ -7,18 +7,14 @@ service template, then review the changes alongside your application customizati
 Use semantic Tailwind colors such as `bg-surface-bg`, `text-text-primary`, and
 `bg-brand-primary` in the UI.
 
-Override the font in `src/app/globals.css` without changing the token source:
-
-```css
-:root {
-  --font-sans-override: "Inter";
-}
-```
+The root layout loads Playpen Sans with `next/font/google` and supplies it to
+the design system through `--font-sans-override`. Next.js self-hosts the font
+in the exported build.
 
 Use the page's **Color theme** control to choose System, Light, or Dark. System
 removes the `data-theme` attribute so the page follows the operating system
 color-scheme preference; Light and Dark set that attribute to force a mode.
-The selection applies until the page is reloaded.
+The selection is saved in browser storage and restored after a reload.
 
 Light elevation combines a subtle border (`border-border-subtle`) with a soft
 shadow (`shadow-sm`, `shadow-md`, or `shadow-lg`). Dark mode suppresses those

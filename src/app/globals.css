@@ -8,32 +8,3 @@
   }
 }
 
-.brand-logo-dark {
-  display: none;
-}
-
-.brand-logo {
-  object-fit: contain;
-}
-
-:root[data-theme="dark"] .brand-logo-light {
-  display: none;
-}
-
-:root[data-theme="dark"] .brand-logo-dark {
-  display: block;
-}
-
-:root[data-theme="light"] .brand-logo-dark {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .brand-logo-light {
-    display: none;
-  }
-
-  :root:not([data-theme]) .brand-logo-dark {
-    display: block;
-  }
-}

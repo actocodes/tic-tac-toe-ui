@@ -11,25 +11,58 @@ Generated with the IDP Copier template.
 - Local PostgreSQL: disabled
 - Production output: static files
 - Browser telemetry: disabled in development; configure the public Faro receiver URL before building static assets.
-- Backend URL: `NEXT_PUBLIC_API_URL` (defaults to JSONPlaceholder for the example).
+- Backend URL: `NEXT_PUBLIC_API_URL` (defaults to `http://localhost:8010` for authentication).
 
 Browser telemetry uses the public Faro endpoint only. Do not put credentials in
 frontend environment variables. Restrict the receiver with deployment-level
 origin, rate, and payload controls.
 
-The example feature works without configuration using the public,
-no-auth JSONPlaceholder API (`GET /todos/1`). It validates the response before
-mapping it into a domain model. Set `NEXT_PUBLIC_API_URL` to your backend base
-URL to use another API; update the example endpoint and schema to match its
-contract.
+The welcome screen connects to the identity API for sign-in, registration,
+guest sessions, and password recovery. Set `NEXT_PUBLIC_API_URL` at build time
+to the browser-reachable backend URL. Use HTTPS for deployed frontend and API
+origins and configure the backend CORS policy for the frontend origin.
+Authentication tokens are kept in session storage for the current browser tab;
+signing out revokes the token.
+
+The lobby displays the backend's recent player count and sends a presence
+heartbeat every 25 seconds. The local setup screen supports same-device or
+computer mode, mark selection, and computer difficulty. The backend validates
+moves, plays the computer's turns, and maintains the session scoreboard.
+Same-device and computer games require a connection to the API. The current
+game can be restored in the same browser tab after a reload; rematches keep the
+session score, which can be viewed and reset from setup. Computer matches can
+also be resigned. Casual and ranked matchmaking, private rooms and invitations,
+online rematches, history, leaderboard, profile settings, and match reports use
+the multiplayer and identity APIs. Ranked availability and eligibility are
+decided by the backend. Online games poll for updates and send presence
+heartbeats while the board is open; the backend handles disconnect forfeits.
+Private room codes are retained while navigating in the current session, but
+not after a page reload. Presence expires on the backend if the browser closes
+before it can notify the server.
+
+The theme preference is stored in browser local storage. The saved preferred
+mark is used when opening local or computer setup. Sound and haptic feedback
+are used for confirmed moves when supported by the browser.
+
+Configure the backend's `IDENTITY_RECOVERY_URL` as the frontend HTTPS URL ending
+in `/account-recovery/change-password`. The recovery screen removes the reset
+token from the URL fragment and does not initialize browser telemetry. Existing
+`/play#token=...` recovery links continue to work. Password recovery requires
+the backend's SMTP configuration; see the identity API documentation.
+
+The static export includes `/` for authentication, `/account-recovery` for
+requesting a reset, and `/account-recovery/change-password` for setting a new
+password. Authenticated pages are `/lobby`, `/play/local`, `/play/board`,
+`/play/online`, `/play/online/private`, `/invitations`, `/stats`,
+`/leaderboard`, and `/profile`. Configure static hosting to serve extensionless
+URLs as their corresponding exported HTML files, including on direct visits and
+reloads. Visitors without a session are sent to the sign-in page.
 
 Local Compose also starts `tic-tac-toe-api-app:latest` as `backend`, exposing its
 port 8010 at `http://localhost:8010`. Authenticate
 with its registry before starting Compose if the image is private. Add any
 environment variables, dependencies, or persistent storage required by the
-image to `docker-compose.yml`. This does not change the example API URL:
-set `NEXT_PUBLIC_API_URL` to a browser-reachable backend URL and adapt the
-endpoint and schema above. Configure the backend's CORS policy for the frontend
+image to `docker-compose.yml`. Configure the backend's CORS policy for the frontend
 origin when needed; the Compose hostname `backend` is not reachable by browsers.
 
 Feature API modules use the shared Axios client factory in `src/shared/lib/http-client.ts`.
@@ -54,10 +87,9 @@ require an icon API at runtime.
 
 ## Brand assets
 
-The approved logo variants are in `public/brand/`. The header and browser icon
-switch between the light- and dark-mode assets automatically; use the available
-horizontal, vertical, or icon-only variants when adapting the starter. Use the
-Color theme control to follow the system setting or force light or dark mode.
+The tic-tac-toe logo is in `public/brand/tic-tac-toe.svg`. The same mark is used
+in the app headers and browser icon; `public/brand/apple-touch-icon.png` is its
+180-pixel version for Apple devices. The mark works in both color themes.
 
 ## Requirements
 

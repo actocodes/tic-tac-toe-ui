@@ -1,5 +1,5 @@
-import { ExampleHome } from "@/features/example";
+import { Welcome } from "@/features/auth";
 
 export default function HomePage() {
-  return <ExampleHome />;
+  return <Welcome />;
 }

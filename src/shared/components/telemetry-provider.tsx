@@ -7,6 +7,7 @@ import { initWebTelemetry } from "@actocodes/core-web";
 /** Initialize Faro telemetry once after the static page loads. */
 export function TelemetryProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
+    if (["/play", "/account-recovery/change-password"].includes(window.location.pathname.replace(/\/+$/, ""))) return;
     initWebTelemetry({
       serviceName: "tic-tac-toe-ui",
       // @todo Provision Alloy Faro receiver and replace this public endpoint.
